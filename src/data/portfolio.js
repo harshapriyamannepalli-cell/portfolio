@@ -18,16 +18,6 @@ export const portfolioData = {
       height: 400,
     },
     resumePath: "/resume.pdf",
-    heroStats: [
-      { value: 4, suffix: "", label: "projects" },
-      { value: 5, suffix: "", label: "ML models compared" },
-      {
-        value: 70.1,
-        decimals: 1,
-        suffix: "%",
-        label: "F1 (PlacementIQ, synthetic dataset)",
-      },
-    ],
   },
 
   about: {
@@ -42,7 +32,7 @@ export const portfolioData = {
     {
       group: "Programming",
       accent: "indigo",
-      items: ["Python"],
+      items: ["Python", "C", "Java"],
     },
     {
       group: "Machine Learning",
@@ -271,7 +261,7 @@ export const portfolioData = {
       degree: "B.Tech, Computer Science & Engineering (AI & ML)",
       institution: "Kalasalingam Academy of Research and Education",
       period: "2024 – 2028",
-      score: "CGPA 8.91",
+      score: "CGPA 8.92",
     },
     {
       degree: "Intermediate",

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ArrowRight, Mail } from 'lucide-react';
 import portfolioAssets from 'virtual:portfolio-assets';
 import { portfolioData } from '../data/portfolio';
-import { CountUpNumber } from './MotionReveal';
 
 export default function Hero() {
   const { profile } = portfolioData;
@@ -67,27 +66,6 @@ export default function Hero() {
               <Mail className="w-4 h-4 text-indigo-600 dark:text-cyan-400" />
               <span>Email Me</span>
             </a>
-          </div>
-
-          {/* Stat Chips */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-            {profile.heroStats.map((stat, idx) => (
-              <div
-                key={idx}
-                className="glass-card rounded-2xl px-4 py-2.5 flex items-baseline gap-2"
-              >
-                <span className="font-display text-lg sm:text-xl font-bold text-indigo-700 dark:text-cyan-300">
-                  <CountUpNumber
-                    value={stat.value}
-                    decimals={stat.decimals || 0}
-                    suffix={stat.suffix}
-                  />
-                </span>
-                <span className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
           </div>
         </div>
 
