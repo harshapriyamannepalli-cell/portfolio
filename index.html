@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Prevent theme flash on initial load -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          var root = document.documentElement;
+          root.classList.remove('light', 'dark');
+          root.classList.add(theme);
+          root.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Primary Meta Tags -->
+    <title>Mannepalli Harsha Priya | AI & ML Student & Aspiring AI/ML Engineer</title>
+    <meta name="title" content="Mannepalli Harsha Priya | AI & ML Student & Aspiring AI/ML Engineer" />
+    <meta name="description" content="Personal portfolio of Mannepalli Harsha Priya — B.Tech CSE (AI & ML) student at Kalasalingam Academy of Research and Education, showcasing end-to-end projects in machine learning, computer vision, and decision support." />
+    <meta name="author" content="Mannepalli Harsha Priya" />
+
+    <!-- Open Graph (no external app links) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mannepalli Harsha Priya | AI & ML Student & Aspiring AI/ML Engineer" />
+    <meta property="og:description" content="B.Tech CSE (AI & ML) student building end-to-end systems across computer vision, predictive analytics, and decision support." />
+
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="antialiased overflow-x-hidden min-h-screen bg-slate-50 text-slate-900 dark:bg-[#060812] dark:text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
