@@ -10,6 +10,11 @@ export const portfolioData = {
       "Third-year B.Tech CSE (AI & ML) student building end-to-end machine learning and deep learning applications, from data preparation and model training to web dashboards.",
     badge: "Open to AI/ML & Data Science internships",
     email: "harshapriyamannepalli@gmail.com",
+    social: {
+      github: "https://github.com/harshapriyamannepalli-cell",
+      linkedin:
+        "https://www.linkedin.com/in/harshapriya-mannepalli-00b3373b6",
+    },
     photo: {
       webpSrc: "/profile.webp",
       fallbackSrc: "/profile.jpg",
@@ -61,10 +66,19 @@ export const portfolioData = {
     },
   ],
 
+  interests: [
+    { label: "Artificial Intelligence (AI)", icon: "brain", accent: "indigo" },
+    { label: "Machine Learning", icon: "cpu", accent: "violet" },
+    { label: "Deep Learning", icon: "network", accent: "cyan" },
+    { label: "Large Language Models (LLMs)", icon: "message", accent: "emerald" },
+    { label: "AI Agents", icon: "bot", accent: "indigo" },
+    { label: "Recommendation Systems", icon: "share", accent: "violet" },
+    { label: "Backend Development", icon: "server", accent: "cyan" },
+  ],
+
   projectsIntro:
     "Four projects spanning machine learning, deep learning computer vision, sustainability analytics, and agricultural decision support—each labeled with its development status.",
-
-  // Featured Case Study A: PlacementIQ
+  // Featured Project A: PlacementIQ
   placementIQ: {
     id: "placementiq",
     shortLabel: "PlacementIQ",
@@ -146,7 +160,7 @@ export const portfolioData = {
     },
   },
 
-  // Featured Case Study B: Image & Video Detector
+  // Featured Project B: Image & Video Detector
   imageDetector: {
     id: "image-detector",
     shortLabel: "Image & Video Detector",

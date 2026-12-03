@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
+import Interests from './components/Interests';
 import Projects from './components/Projects';
 import Education from './components/Education';
 import Certifications from './components/Certifications';
@@ -40,7 +41,7 @@ export default function App() {
   };
 
   useEffect(() => {
-    const sections = ['hero', 'about', 'skills', 'projects', 'education', 'certifications', 'contact'];
+    const sections = ['hero', 'about', 'skills', 'interests', 'projects', 'education', 'certifications', 'contact'];
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 180;
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -79,6 +80,10 @@ export default function App() {
 
             <FadeIn>
               <Skills />
+            </FadeIn>
+
+            <FadeIn>
+              <Interests />
             </FadeIn>
 
             <FadeIn>

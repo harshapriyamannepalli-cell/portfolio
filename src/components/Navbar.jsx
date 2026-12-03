@@ -5,6 +5,7 @@ import { portfolioData } from '../data/portfolio';
 const navLinks = [
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
+  { name: 'Interests', href: '#interests' },
   { name: 'Projects', href: '#projects' },
   { name: 'Education', href: '#education' },
   { name: 'Certifications', href: '#certifications' },

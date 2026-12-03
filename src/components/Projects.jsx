@@ -223,62 +223,27 @@ function CompactProjectCard({ proj, index }) {
 export default function Projects() {
   const { placementIQ, imageDetector, compactProjects, projectsIntro } = portfolioData;
 
-  const jumpLinks = [
-    { id: placementIQ.id, label: placementIQ.shortLabel },
-    { id: imageDetector.id, label: imageDetector.shortLabel },
-    ...compactProjects.map((p) => ({ id: p.id, label: p.shortLabel })),
-  ];
-
-  const handleJump = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      const navHeight = 80;
-      const top = el.getBoundingClientRect().top + window.pageYOffset - navHeight;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  };
-
   return (
     <section
       id="projects"
       className="relative py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
     >
-      {/* Header + Jump Menu */}
+      {/* Header */}
       <div className="mb-10">
         <span className="inline-block text-xs font-semibold uppercase tracking-wider text-indigo-700 dark:text-cyan-300 mb-2">
           Selected Work
         </span>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-3">
-          Projects &amp; Case Studies
+          Projects
         </h2>
-        <p className="text-base text-slate-700 dark:text-slate-300 max-w-3xl mb-6">
+        <p className="text-base text-slate-700 dark:text-slate-300 max-w-3xl">
           {projectsIntro}
         </p>
-
-        {/* Project Jump-Menu */}
-        <nav
-          aria-label="Project jump menu"
-          className="flex flex-wrap items-center gap-2"
-        >
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mr-1">
-            Jump to:
-          </span>
-          {jumpLinks.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handleJump(item.id)}
-              className="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-slate-200 hover:border-indigo-500 dark:hover:border-cyan-400 transition-colors"
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
       </div>
 
       <div className="space-y-12">
         {/* ============================================================
-            FEATURED CASE STUDY A: PlacementIQ
+            FEATURED PROJECT A: PlacementIQ
         ============================================================ */}
         <article
           id={placementIQ.id}
@@ -289,7 +254,7 @@ export default function Projects() {
           {/* Header */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <span className="text-xs font-semibold uppercase tracking-wider text-indigo-700 dark:text-cyan-300">
-              Featured Case Study • {placementIQ.domain}
+              Featured Project • {placementIQ.domain}
             </span>
             <span
               className={`text-xs font-semibold px-3 py-1 rounded-full border ${
@@ -406,7 +371,7 @@ export default function Projects() {
         </article>
 
         {/* ============================================================
-            FEATURED CASE STUDY B: Image & Video Detector
+            FEATURED PROJECT B: Image & Video Detector
         ============================================================ */}
         <article
           id={imageDetector.id}
@@ -416,7 +381,7 @@ export default function Projects() {
 
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <span className="text-xs font-semibold uppercase tracking-wider text-cyan-800 dark:text-cyan-300">
-              Featured Case Study • {imageDetector.domain}
+              Featured Project • {imageDetector.domain}
             </span>
             <span
               className={`text-xs font-semibold px-3 py-1 rounded-full border ${

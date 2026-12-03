@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail, Github, Linkedin } from 'lucide-react';
 import portfolioAssets from 'virtual:portfolio-assets';
 import { portfolioData } from '../data/portfolio';
 
@@ -65,6 +65,28 @@ export default function Hero() {
             >
               <Mail className="w-4 h-4 text-indigo-600 dark:text-cyan-400" />
               <span>Email Me</span>
+            </a>
+          </div>
+
+          {/* Social Links */}
+          <div className="flex items-center justify-center lg:justify-start gap-3">
+            <a
+              href={profile.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile (opens in a new tab)"
+              className="p-3 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-slate-100 hover:border-indigo-500 dark:hover:border-cyan-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            >
+              <Github className="w-5 h-5" />
+            </a>
+            <a
+              href={profile.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile (opens in a new tab)"
+              className="p-3 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-slate-100 hover:border-indigo-500 dark:hover:border-cyan-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            >
+              <Linkedin className="w-5 h-5" />
             </a>
           </div>
         </div>
