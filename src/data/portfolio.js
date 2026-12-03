@@ -1,13 +1,13 @@
 // All portfolio content in one editable file.
-// Update text, statuses, metrics, or lists here without touching UI components.
+// Single source of truth — content matches the resume exactly.
 
 export const portfolioData = {
   profile: {
     name: "Mannepalli Harsha Priya",
     initials: "HP",
-    roleLine: "AI & ML Engineering Student",
+    roleLine: "B.Tech CSE (AI & ML) Student | Seeking Internship",
     valueStatement:
-      "I build end-to-end machine learning and computer vision systems that turn data into real-world decisions.",
+      "Third-year B.Tech CSE (AI & ML) student building end-to-end machine learning and deep learning applications, from data preparation and model training to web dashboards.",
     badge: "Open to AI/ML & Data Science internships",
     email: "harshapriyamannepalli@gmail.com",
     photo: {
@@ -33,9 +33,8 @@ export const portfolioData = {
   about: {
     heading: "Applying Machine Learning to Real-World Problems",
     paragraphs: [
-      "I am a 3rd-year B.Tech Computer Science and Engineering (AI & ML) student at Kalasalingam Academy of Research and Education, maintaining an 8.91 CGPA.",
-      "I am most interested in applying machine learning to real-world problems—building complete systems that connect data, models, and usable interfaces rather than stopping at a notebook.",
-      "My project work spans computer vision for media authenticity, predictive analytics for student placement guidance, and decision-support concepts for sustainability and agriculture.",
+      "Third-year B.Tech CSE (AI & ML) student with hands-on experience building end-to-end machine learning and deep learning applications, from data preparation and model training to web dashboards.",
+      "Seeking an AI/ML or Data Science internship to apply Python, scikit-learn and TensorFlow skills to real problems.",
     ],
   },
 
@@ -43,52 +42,46 @@ export const portfolioData = {
     {
       group: "Programming",
       accent: "indigo",
-      items: ["Python (basics)"],
+      items: ["Python"],
     },
     {
       group: "Machine Learning",
       accent: "violet",
-      items: ["Machine Learning", "Data Analysis"],
+      items: [
+        "Machine Learning",
+        "Deep Learning (TensorFlow)",
+        "Scikit-learn, Pandas, NumPy",
+        "OpenCV",
+      ],
     },
     {
       group: "Data and Databases",
       accent: "cyan",
-      items: ["SQL", "MySQL"],
+      items: ["SQL & MySQL"],
     },
     {
-      group: "Tools",
+      group: "Tools & Web",
       accent: "emerald",
-      items: ["Jupyter Notebook", "VS Code", "Tableau"],
+      items: [
+        "React.js & Flask",
+        "Data Analysis (Tableau)",
+        "Jupyter Notebook",
+        "VS Code",
+      ],
     },
   ],
 
   projectsIntro:
-    "Four projects spanning machine learning, deep learning computer vision, sustainability analytics, and agricultural decision support—each labeled with its true development status.",
+    "Four projects spanning machine learning, deep learning computer vision, sustainability analytics, and agricultural decision support—each labeled with its development status.",
 
-  // Featured Case Study A: PlacementIQ (Project 2)
+  // Featured Case Study A: PlacementIQ
   placementIQ: {
     id: "placementiq",
     shortLabel: "PlacementIQ",
-    status: "Completed, continuously improving",
+    status: "Completed",
     statusTone: "emerald",
-    title:
-      "AI-Based Student Placement Prediction and Personalized Career Guidance System (PlacementIQ)",
+    title: "PlacementIQ, Placement Prediction & Career Guidance",
     domain: "Machine Learning, Predictive Analytics, Career Guidance",
-    problem:
-      "Students preparing for campus placements often lack clear visibility into which academic or employability factors are holding them back and what concrete steps to prioritize next.",
-    solution:
-      "PlacementIQ predicts whether a student is likely to be placed from academic and employability factors, explains the contributing signals per student, and—when predicted Not Placed—generates a structured, actionable improvement plan.",
-    datasetDisclosure: {
-      headline: "Transparent Dataset Disclosure: 10,000-Record Synthetic Benchmark",
-      summary:
-        "PlacementIQ is trained and evaluated on a 10,000-record synthetic dataset (not real university placement records). Reported metrics are therefore illustrative, not a guarantee of real-world placement outcomes.",
-      target: "placement_status",
-      features: ["academic details", "skills"],
-      notes: [
-        "Synthetic data — not real placement records",
-        "Results are illustrative",
-      ],
-    },
     pipeline: [
       {
         step: "01",
@@ -98,68 +91,59 @@ export const portfolioData = {
       {
         step: "02",
         title: "Preprocessing",
-        detail: "Clean and encode academic and skill features for modeling",
+        detail: "Imputation, scaling and one-hot encoding of features",
       },
       {
         step: "03",
         title: "5 Models",
-        detail: "Five classification models compared on the same benchmark",
+        detail: "Compared 5 ML models on the same benchmark with cross-validation",
       },
       {
         step: "04",
         title: "Best Model",
         detail:
-          "Logistic Regression selected (accuracy 70.3%, F1 70.1%, ROC-AUC 0.771)",
+          "Logistic Regression reached 70.1% F1 and 0.771 ROC-AUC on a hold-out set",
       },
       {
         step: "05",
-        title: "Guidance",
+        title: "Dashboard",
         detail:
-          "Explains reasons and suggests books, skills, a 30/60/90-day plan and career roles",
+          "React dashboard with factor explanations, what-if simulator, improvement plans, CSV upload and prediction history",
       },
     ],
     bestModelName: "Logistic Regression",
     metrics: [
-      { label: "Accuracy", value: 70.3, color: "indigo" },
       { label: "F1 Score", value: 70.1, color: "emerald" },
       { label: "ROC-AUC", value: 77.1, color: "amber", sublabel: "0.771" },
     ],
     features: [
       {
-        title: "Placement Prediction",
-        description:
-          "Predicts whether a student will be placed from academic details and skills.",
-        icon: "Target",
-      },
-      {
-        title: "Reason Explanation",
-        description: "Explains the reasons behind each individual prediction.",
+        title: "Per-Student Factor Explanations",
+        description: "Breaks down which factors drive each individual prediction.",
         icon: "SlidersHorizontal",
       },
       {
-        title: "Improvement Guidance",
-        description:
-          "Suggests what to improve: books, skills, and a 30/60/90-day plan.",
+        title: "What-If Simulator",
+        description: "Lets students test how changes shift predicted outcomes.",
+        icon: "Sparkles",
+      },
+      {
+        title: "Personalized Improvement Plans",
+        description: "Generates tailored guidance on what to improve.",
         icon: "BookOpenCheck",
       },
       {
-        title: "Career Roles",
-        description: "Recommends career roles a student can target.",
-        icon: "Sparkles",
+        title: "CSV Upload",
+        description: "Upload structured student data for batch evaluation.",
+        icon: "Upload",
+      },
+      {
+        title: "Prediction History",
+        description: "Stores past predictions for review and tracking.",
+        icon: "History",
       },
     ],
-    responsibleAI: [
-      "Trained on a synthetic benchmark, so predictions are illustrative—not placement guarantees.",
-      "Guidance focuses on actionable skills and study plans rather than fixed past marks.",
-      "Model limitations are reported openly alongside the metrics.",
-    ],
-    whatILearned: [
-      "Logistic Regression was the strongest of the 5 models on the synthetic dataset (accuracy 70.3%, F1 70.1%, ROC-AUC 0.771).",
-      "Comparing multiple models on the same benchmark showed how accuracy, F1 and ROC-AUC can tell different stories.",
-      "Packaging a scikit-learn model with Flask and React taught me end-to-end ML system design beyond notebooks.",
-      "Honestly reporting a synthetic dataset's limitations matters as much as the metrics themselves.",
-    ],
-    tech: ["Python", "scikit-learn", "Flask", "React"],
+    tech: ["Python", "Flask", "Scikit-learn", "React.js", "SQLite"],
     videoPath: "/portfolio/demo.mp4",
     // Populated automatically if files exist in public/portfolio/placementiq/
     screenshotCaptions: {
@@ -168,48 +152,47 @@ export const portfolioData = {
       model: "Model Training & Metrics",
       comparison: "5-Model Benchmark Comparison",
       predict: "Student Placement Prediction Result",
-      "improvement-plan": "Personalized 30/60/90-Day Improvement Plan",
+      "improvement-plan": "Personalized Improvement Plan",
     },
   },
 
-  // Featured Case Study B: Image & Video Detector (Project 1)
+  // Featured Case Study B: Image & Video Detector
   imageDetector: {
     id: "image-detector",
-    shortLabel: "Deepfake Detector",
+    shortLabel: "Image & Video Detector",
     status: "Completed",
     statusTone: "indigo",
-    title:
-      "AI-Based Image and Video Detection and Verification System Using Deep Learning",
+    title: "Image & Video Detection and Verification System",
     domain: "AI, Deep Learning, Computer Vision",
     objective:
-      "Identify whether an uploaded image or video contains REAL or AI-GENERATED visual content.",
+      "Classifies uploaded images and videos as REAL or AI-GENERATED with a confidence score.",
     whyItMatters:
-      "Addresses the growing problem of AI-generated visual content and digital misinformation by giving users a structured way to verify media authenticity and track verification history.",
+      "Implements user authentication, detection history and database integration in a web interface to address AI-generated misinformation.",
     pipeline: [
       {
         step: "01",
         title: "Upload Image or Video",
-        detail: "User submits image or video through the authenticated web interface",
+        detail: "User submits an image or video through the web interface",
       },
       {
         step: "02",
-        title: "Preprocessing with OpenCV",
-        detail: "Frame extraction, resizing, and normalization for model input",
+        title: "Preprocess with OpenCV",
+        detail: "Prepare visual input with OpenCV for the model",
       },
       {
         step: "03",
         title: "EfficientNetV2B0 Classification",
-        detail: "TensorFlow deep learning inference on visual features",
+        detail: "TensorFlow deep learning model inference",
       },
       {
         step: "04",
         title: "REAL vs AI-GENERATED Result",
-        detail: "Outputs binary authenticity label with confidence score",
+        detail: "Outputs authenticity label with a confidence score",
       },
       {
         step: "05",
         title: "History Stored in SQLite",
-        detail: "Persists user authentication and detection history in SQLite",
+        detail: "User authentication and detection history stored in SQLite",
       },
     ],
     features: [
@@ -217,19 +200,18 @@ export const portfolioData = {
       "Video authenticity detection",
       "REAL vs AI-GENERATED classification",
       "Confidence score output",
-      "Detection history tracking",
       "User authentication",
+      "Detection history tracking",
       "SQLite database integration",
-      "Responsive web interface",
     ],
     tech: [
       "Python",
       "TensorFlow",
       "EfficientNetV2B0",
+      "OpenCV",
       "Flask",
       "React.js",
       "SQLite",
-      "OpenCV",
     ],
   },
 
@@ -238,84 +220,80 @@ export const portfolioData = {
     {
       id: "food-waste",
       shortLabel: "Food Waste ML",
-      status: "In progress",
+      status: "In Progress",
       statusTone: "amber",
-      title:
-        "AI-Based Food Waste Management and Reduction System Using Machine Learning",
+      title: "Food Waste Management and Reduction System",
       domain: "AI, Machine Learning, Data Analytics",
       objective:
-        "Reduce food wastage by predicting how much food should be cooked, using historical data.",
+        "Building a model to predict how much food to cook from historical data, to reduce waste and improve resource use.",
       coreIdeas: [
         "Food quantity prediction",
         "Food waste reduction",
-        "Data-driven food management",
         "Better resource utilization",
       ],
       whyItMatters:
         "Applies machine learning and data analytics to a real-world sustainability problem.",
       features: [
-        "Predicts how much food should be cooked from historical data",
-        "Reduces food waste and over-production",
-        "Improves resource utilization in kitchens",
+        "Predicts how much food to cook from historical data",
+        "Reduces food waste",
+        "Improves resource use",
       ],
       tech: ["Python", "Machine Learning", "Data Analytics"],
     },
     {
       id: "farm-profit",
       shortLabel: "FarmProfit",
-      status: "Concept / Planning",
+      status: "Planning Stage",
       statusTone: "violet",
-      role: "Project Manager / team lead",
-      title:
-        "FarmProfit – Smart Agricultural Cost and Profit Analysis and Decision Support System",
+      role: "Project Lead",
+      title: "FarmProfit, Agricultural Profit Decision Support",
       domain: "Agriculture Technology, Business Analytics, Decision Support",
       objective:
-        "Help farmers make better decisions using cultivation costs, expected returns, and profitability.",
+        "Leading the concept of a tool that helps farmers analyze cultivation costs, expected returns and profitability.",
       coreIdeas: [
-        "Agricultural cost analysis",
-        "Profit estimation",
-        "Decision support",
-        "Financial planning for farming",
+        "Cultivation cost analysis",
+        "Expected returns",
+        "Profitability",
       ],
       whyItMatters:
-        "Applies structured technology and analytics to agricultural financial planning.",
+        "Supports better farming decisions through cost and profit analysis.",
       features: [
-        "Analyzes cultivation costs and expected returns",
-        "Estimates profitability to support decisions",
-        "Supports financial planning for farming",
+        "Analyzes cultivation costs",
+        "Estimates expected returns",
+        "Assesses profitability",
       ],
-      tech: [], // Explicitly omitted per specification
+      tech: [], // Not finalized — no technologies listed
     },
   ],
 
   education: [
     {
-      degree: "B.Tech CSE-AIML",
+      degree: "B.Tech, Computer Science & Engineering (AI & ML)",
       institution: "Kalasalingam Academy of Research and Education",
       period: "2024 – 2028",
       score: "CGPA 8.91",
-      note: "3rd year • Artificial Intelligence & Machine Learning specialization",
     },
     {
-      degree: "Intermediate (MPC)",
+      degree: "Intermediate",
       institution: "Narayana Junior College",
       period: "2022 – 2024",
       score: "96.4%",
-      note: "Mathematics, Physics, Chemistry",
     },
     {
-      degree: "Secondary School Certificate (SSC)",
+      degree: "Class X",
       institution: "Gowtham Model School",
       period: "2022",
       score: "93%",
-      note: "Secondary education",
     },
   ],
 
-  certification: {
-    title: "Data Analysis with Tableau",
-    issuer: "Coursera",
-  },
+  certifications: [
+    { title: "Data Analysis with Tableau", issuer: "Coursera" },
+    {
+      title: "Introduction to Machine Learning with R",
+      issuer: "Simplilearn SkillUp",
+    },
+  ],
 
   contact: {
     heading: "Let's talk about internships",

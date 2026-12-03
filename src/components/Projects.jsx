@@ -11,8 +11,6 @@ import {
   LayoutDashboard,
   HardDrive,
   SunMoon,
-  ShieldCheck,
-  Database,
   CheckCircle2,
   ArrowRight,
   Cpu,
@@ -320,56 +318,6 @@ export default function Projects() {
             </div>
           )}
 
-          {/* Problem & Solution */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-            <div className="rounded-xl bg-slate-100/80 dark:bg-slate-900/75 border border-slate-200 dark:border-white/10 p-5">
-              <h4 className="font-display text-base font-bold text-slate-900 dark:text-white mb-2">
-                Problem
-              </h4>
-              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                {placementIQ.problem}
-              </p>
-            </div>
-            <div className="rounded-xl bg-slate-100/80 dark:bg-slate-900/75 border border-slate-200 dark:border-white/10 p-5">
-              <h4 className="font-display text-base font-bold text-slate-900 dark:text-white mb-2">
-                Solution
-              </h4>
-              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                {placementIQ.solution}
-              </p>
-            </div>
-          </div>
-
-          {/* Transparent Synthetic Dataset Disclosure */}
-          <div className="rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-500/35 p-5 mb-8">
-            <div className="flex items-start gap-3">
-              <Database className="w-5 h-5 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5" />
-              <div>
-                <h4 className="font-display text-base font-bold text-amber-950 dark:text-amber-200 mb-1">
-                  {placementIQ.datasetDisclosure.headline}
-                </h4>
-                <p className="text-sm text-amber-900 dark:text-amber-100/90 mb-3">
-                  {placementIQ.datasetDisclosure.summary}
-                </p>
-                <div className="flex flex-wrap gap-2 mb-3">
-                  {placementIQ.datasetDisclosure.notes.map((note) => (
-                    <span
-                      key={note}
-                      className="text-xs font-medium px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-900/70 border border-amber-200 dark:border-amber-500/30 text-amber-950 dark:text-amber-200"
-                    >
-                      {note}
-                    </span>
-                  ))}
-                </div>
-                <p className="text-xs text-amber-900 dark:text-amber-200/90 leading-relaxed">
-                  <strong>Target:</strong> {placementIQ.datasetDisclosure.target} •{' '}
-                  <strong>Features:</strong>{' '}
-                  {placementIQ.datasetDisclosure.features.join(', ')}
-                </p>
-              </div>
-            </div>
-          </div>
-
           {/* ML Pipeline Diagram */}
           <div className="mb-8">
             <h4 className="font-display text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
@@ -389,7 +337,7 @@ export default function Projects() {
                 Measured on the 10,000-record synthetic dataset
               </span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md">
               {placementIQ.metrics.map((metric) => (
                 <CircularGauge
                   key={metric.label}
@@ -429,48 +377,6 @@ export default function Projects() {
                   </div>
                 );
               })}
-            </div>
-          </div>
-
-          {/* Responsible AI + What I Learned */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-8">
-            <div className="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-500/35 p-5">
-              <div className="flex items-center gap-2 mb-3">
-                <ShieldCheck className="w-5 h-5 text-emerald-700 dark:text-emerald-300" />
-                <h4 className="font-display text-base font-bold text-emerald-950 dark:text-emerald-200">
-                  Responsible AI Guardrails
-                </h4>
-              </div>
-              <ul className="space-y-2">
-                {placementIQ.responsibleAI.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-2 text-sm text-emerald-900 dark:text-emerald-100/90"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-300 shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-2xl bg-slate-100/80 dark:bg-slate-900/75 border border-slate-200 dark:border-white/10 p-5">
-              <h4 className="font-display text-base font-bold text-slate-900 dark:text-white mb-3">
-                What I Learned
-              </h4>
-              <ul className="space-y-2">
-                {placementIQ.whatILearned.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300"
-                  >
-                    <span className="text-indigo-600 dark:text-cyan-400 font-bold mt-0.5">
-                      •
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
 
