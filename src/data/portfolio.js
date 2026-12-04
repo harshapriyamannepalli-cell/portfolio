@@ -84,69 +84,19 @@ export const portfolioData = {
     shortLabel: "PlacementIQ",
     status: "Completed",
     statusTone: "emerald",
-    title: "PlacementIQ, Placement Prediction & Career Guidance",
+    title:
+      "PlacementIQ – AI-Powered Student Placement Prediction and Personalized Career Development Recommendation System",
     domain: "Machine Learning, Predictive Analytics, Career Guidance",
-    pipeline: [
-      {
-        step: "01",
-        title: "Data",
-        detail: "10,000-record synthetic dataset of student academic details and skills",
-      },
-      {
-        step: "02",
-        title: "Preprocessing",
-        detail: "Imputation, scaling and one-hot encoding of features",
-      },
-      {
-        step: "03",
-        title: "5 Models",
-        detail: "Compared 5 ML models on the same benchmark with cross-validation",
-      },
-      {
-        step: "04",
-        title: "Best Model",
-        detail:
-          "Best model by ROC-AUC (Logistic Regression) reached ROC-AUC 0.70 and F1 0.68 on a hold-out set.",
-      },
-      {
-        step: "05",
-        title: "Dashboard",
-        detail:
-          "React dashboard with factor explanations, what-if simulator, improvement plans, CSV upload and prediction history",
-      },
+    description: [
+      "Developed an end-to-end machine learning pipeline to predict student placement outcomes (Placed / Not Placed) using academic performance, technical skills and other student-related attributes.",
+      "Implemented data preprocessing, including missing-value handling, feature scaling and categorical encoding.",
+      "Integrated multiple machine learning classification models and model evaluation metrics to compare predictive performance.",
+      "Built an interactive React dashboard with student assessments, placement probability predictions, model performance analytics and prediction history.",
+      "Developed a personalized career recommendation module that suggests improvement areas and actionable guidance for students predicted as Not Placed.",
+      "Implemented dataset management, CSV upload, model training and SQLite-based prediction history.",
     ],
-    bestModelName: "Logistic Regression",
-    metrics: [
-      { label: "F1 Score", value: 68, color: "emerald" },
-      { label: "ROC-AUC", value: 70, color: "amber" },
-    ],
-    features: [
-      {
-        title: "Per-Student Factor Explanations",
-        description: "Breaks down which factors drive each individual prediction.",
-        icon: "SlidersHorizontal",
-      },
-      {
-        title: "What-If Simulator",
-        description: "Lets students test how changes shift predicted outcomes.",
-        icon: "Sparkles",
-      },
-      {
-        title: "Personalized Improvement Plans",
-        description: "Generates tailored guidance on what to improve.",
-        icon: "BookOpenCheck",
-      },
-      {
-        title: "CSV Upload",
-        description: "Upload structured student data for batch evaluation.",
-        icon: "Upload",
-      },
-      {
-        title: "Prediction History",
-        description: "Stores past predictions for review and tracking.",
-        icon: "History",
-      },
-    ],
+    keyHighlight:
+      "Combines machine learning-based placement prediction with personalized career development recommendations to help students identify skill gaps and improve their placement readiness.",
     tech: ["Python", "Flask", "Scikit-learn", "React.js", "SQLite"],
     videoPath: "/portfolio/demo.mp4",
     // Populated automatically if files exist in public/portfolio/placementiq/

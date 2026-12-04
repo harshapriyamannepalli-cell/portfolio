@@ -13,7 +13,6 @@ import {
   SunMoon,
   CheckCircle2,
   ArrowRight,
-  Cpu,
   Eye,
   Leaf,
   Sprout,
@@ -22,21 +21,7 @@ import {
 } from 'lucide-react';
 import portfolioAssets from 'virtual:portfolio-assets';
 import { portfolioData } from '../data/portfolio';
-import CircularGauge from './CircularGauge';
 import ScreenshotGallery from './ScreenshotGallery';
-
-const featureIcons = {
-  Target,
-  Upload,
-  SlidersHorizontal,
-  BookOpenCheck,
-  Sparkles,
-  BarChart3,
-  History,
-  LayoutDashboard,
-  HardDrive,
-  SunMoon,
-};
 
 const statusBadgeStyles = {
   emerald:
@@ -283,66 +268,32 @@ export default function Projects() {
             </div>
           )}
 
-          {/* ML Pipeline Diagram */}
-          <div className="mb-8">
-            <h4 className="font-display text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-              <Cpu className="w-5 h-5 text-indigo-600 dark:text-cyan-400" />
-              <span>End-to-End ML Pipeline</span>
-            </h4>
-            <PipelineDiagram steps={placementIQ.pipeline} accent="indigo" />
-          </div>
-
-          {/* Circular Performance Gauges */}
-          <div className="mb-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-              <h4 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                Best Model Metrics — {placementIQ.bestModelName}
-              </h4>
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                Measured on the 10,000-record synthetic dataset
-              </span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md">
-              {placementIQ.metrics.map((metric) => (
-                <CircularGauge
-                  key={metric.label}
-                  label={metric.label}
-                  value={metric.value}
-                  sublabel={metric.sublabel}
-                  color={metric.color}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Feature Icon Card Grid */}
+          {/* Project Description */}
           <div className="mb-8">
             <h4 className="font-display text-lg font-bold text-slate-900 dark:text-white mb-3">
-              Key System Features
+              Project Description
             </h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              {placementIQ.features.map((feat) => {
-                const IconComp = featureIcons[feat.icon] || Sparkles;
-                return (
-                  <div
-                    key={feat.title}
-                    className="rounded-xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 p-4 flex items-start gap-3"
-                  >
-                    <div className="w-9 h-9 rounded-lg bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-cyan-300 flex items-center justify-center shrink-0">
-                      <IconComp className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h5 className="text-sm font-semibold text-slate-900 dark:text-white">
-                        {feat.title}
-                      </h5>
-                      <p className="text-xs text-slate-700 dark:text-slate-300 mt-0.5 leading-relaxed">
-                        {feat.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <ul className="space-y-2.5">
+              {placementIQ.description.map((item, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-cyan-400 shrink-0 mt-1" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Key Highlight */}
+          <div className="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-300 dark:border-indigo-500/35 p-5 mb-8">
+            <h4 className="font-display text-base font-bold text-indigo-950 dark:text-indigo-200 mb-2">
+              Key Highlight
+            </h4>
+            <p className="text-sm text-indigo-900 dark:text-indigo-100/90 leading-relaxed">
+              {placementIQ.keyHighlight}
+            </p>
           </div>
 
           {/* Tech Chips */}
