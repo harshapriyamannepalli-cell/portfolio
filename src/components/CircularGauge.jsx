@@ -60,7 +60,7 @@ export default function CircularGauge({ label, value, sublabel, color = 'indigo'
           )}
         </svg>
         <div className={`absolute font-display text-lg font-bold ${token.text}`}>
-          <CountUpNumber value={value} decimals={1} suffix="%" />
+          <CountUpNumber value={value / 100} decimals={2} />
         </div>
       </div>
 

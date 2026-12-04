@@ -106,7 +106,7 @@ export const portfolioData = {
         step: "04",
         title: "Best Model",
         detail:
-          "Logistic Regression reached 70.1% F1 and 0.771 ROC-AUC on a hold-out set",
+          "Best model by ROC-AUC (Logistic Regression) reached ROC-AUC 0.70 and F1 0.68 on a hold-out set.",
       },
       {
         step: "05",
@@ -117,8 +117,8 @@ export const portfolioData = {
     ],
     bestModelName: "Logistic Regression",
     metrics: [
-      { label: "F1 Score", value: 70.1, color: "emerald" },
-      { label: "ROC-AUC", value: 77.1, color: "amber", sublabel: "0.771" },
+      { label: "F1 Score", value: 68, color: "emerald" },
+      { label: "ROC-AUC", value: 70, color: "amber" },
     ],
     features: [
       {
